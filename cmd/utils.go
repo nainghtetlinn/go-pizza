@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/json"
 	"html/template"
 	"os"
 
@@ -29,8 +30,10 @@ func getEnv(key, defaultValue string) string {
 
 func loadTemplates(router *gin.Engine) error {
 	functions := template.FuncMap{
-		"add": func(a, b int) int {
-			return a + b
+		"add": func(a, b int) int { return a + b },
+		"json": func(v any) template.JS {
+			b, _ := json.Marshal(v)
+			return template.JS(b)
 		},
 	}
 
@@ -40,6 +43,5 @@ func loadTemplates(router *gin.Engine) error {
 	}
 
 	router.SetHTMLTemplate(tmpl)
-
 	return nil
 }

@@ -7,6 +7,5 @@ func setupRoutes(router *gin.Engine, h *Handler) {
 	router.POST("/new-order", h.HandleNewOrderPost)
 	router.GET("/customer/:id", h.serveCustomer)
 
-	router.Static("/static", "/templates/static")
-
+	router.Static("/static", "./templates/static")
 }
